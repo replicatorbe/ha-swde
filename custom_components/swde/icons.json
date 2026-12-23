@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "incident": { "default": "mdi:water-check", "state": { "on": "mdi:water-alert" } },
+      "read_error": { "default": "mdi:web-check", "state": { "on": "mdi:web-off" } }
+    },
+    "button": { "refresh": { "default": "mdi:refresh" } },
+    "event": { "incident_change": { "default": "mdi:water-sync" } },
+    "sensor": {
+      "incidents": { "default": "mdi:counter" },
+      "latest_incident": { "default": "mdi:pipe-leak" },
+      "disturbance": { "default": "mdi:water-off" },
+      "start": { "default": "mdi:clock-start" },
+      "expected_end": { "default": "mdi:clock-end" },
+      "localities": { "default": "mdi:map-marker" },
+      "streets": { "default": "mdi:road-variant" },
+      "last_check": { "default": "mdi:clock-check" }
+    }
+  }
+}

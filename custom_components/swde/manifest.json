@@ -1,0 +1,13 @@
+{
+  "domain": "swde",
+  "name": "SWDE",
+  "codeowners": ["@replicatorbe"],
+  "config_flow": true,
+  "documentation": "https://github.com/replicatorbe/ha-swde",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/replicatorbe/ha-swde/issues",
+  "loggers": ["custom_components.swde"],
+  "requirements": ["beautifulsoup4>=4.12.3"],
+  "version": "0.1.0"
+}

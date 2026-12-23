@@ -1,0 +1,142 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Postcode to watch",
+        "description": "Incidents published by SWDE for this postcode become sensors. To watch several postcodes, add the integration several times.",
+        "data": {
+          "postcode": "Postcode"
+        },
+        "data_description": {
+          "postcode": "Four digits, for example 4960."
+        }
+      }
+    },
+    "error": {
+      "invalid_postcode": "A Belgian postcode has four digits.",
+      "cannot_connect": "swde.be is not responding. Try again in a few minutes.",
+      "layout_changed": "The swde.be page has changed and can no longer be read. Look for an update of this integration."
+    },
+    "abort": {
+      "already_configured": "This postcode is already being watched."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Reading frequency",
+        "data": {
+          "interval": "Minutes between readings"
+        },
+        "data_description": {
+          "interval": "At least 15 minutes, to go easy on the SWDE website."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "incident": {
+        "name": "Ongoing incident"
+      },
+      "read_error": {
+        "name": "Read error",
+        "state_attributes": {
+          "message": {
+            "name": "Cause"
+          },
+          "since": {
+            "name": "Since"
+          }
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh"
+      }
+    },
+    "event": {
+      "incident_change": {
+        "name": "Incident change",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_incident": "New incident",
+              "resolved_incident": "Incident resolved"
+            }
+          },
+          "id": {
+            "name": "Identifier"
+          },
+          "title": {
+            "name": "Title"
+          },
+          "url": {
+            "name": "Link"
+          },
+          "start": {
+            "name": "Start"
+          },
+          "end": {
+            "name": "Expected end"
+          },
+          "summary": {
+            "name": "Summary"
+          },
+          "disturbances": {
+            "name": "Disturbances"
+          },
+          "localities": {
+            "name": "Localities"
+          },
+          "streets": {
+            "name": "Streets"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "incidents": {
+        "name": "Number of incidents"
+      },
+      "latest_incident": {
+        "name": "Latest incident",
+        "state_attributes": {
+          "url": {
+            "name": "Link"
+          },
+          "summary": {
+            "name": "Summary"
+          }
+        }
+      },
+      "disturbance": {
+        "name": "Disturbance"
+      },
+      "start": {
+        "name": "Start"
+      },
+      "expected_end": {
+        "name": "Expected end"
+      },
+      "localities": {
+        "name": "Localities"
+      },
+      "streets": {
+        "name": "Streets"
+      },
+      "last_check": {
+        "name": "Last check"
+      }
+    }
+  },
+  "exceptions": {
+    "too_soon": {
+      "message": "The SWDE website was already checked less than five minutes ago."
+    },
+    "read_failed": {
+      "message": "swde.be could not be read: {error}"
+    }
+  }
+}

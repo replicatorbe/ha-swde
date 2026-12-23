@@ -1,0 +1,53 @@
+blueprint:
+  name: SWDE - Alerte incident
+  description: >-
+    Joue vos actions quand la SWDE publie un nouvel incident, et d'autres quand il est résolu.
+    Dans les actions, ces variables sont utilisables : titre, perturbation, debut, fin, lieu, rues, url.
+    Exemple de message : {{ titre }} - jusqu'au {{ fin }}
+  domain: automation
+  source_url: https://github.com/replicatorbe/ha-swde/blob/main/blueprints/automation/swde/alerte_incident.yaml
+  homeassistant:
+    min_version: 2026.3.0
+  input:
+    evenement:
+      name: Changement d'incident
+      description: L'entité « Changement d'incident » du code postal.
+      selector:
+        entity:
+          filter:
+            - integration: swde
+              domain: event
+    actions_debut:
+      name: Nouvel incident
+      description: Actions jouées à l'apparition d'un incident.
+      selector:
+        action:
+    actions_fin:
+      name: Incident résolu
+      description: Actions jouées quand l'incident disparaît (facultatif).
+      default: []
+      selector:
+        action:
+mode: queued
+max: 20
+triggers:
+  - trigger: state
+    entity_id: !input evenement
+    # Au démarrage, Home Assistant remet l'ancien événement : ce n'est pas une nouvelle.
+    not_from: unavailable
+    not_to: [unavailable, unknown]
+variables:
+  incident: "{{ trigger.to_state.attributes }}"
+  titre: "{{ incident.title or '' }}"
+  perturbation: "{{ (incident.disturbances or []) | join(', ') }}"
+  debut: "{{ as_datetime(incident.start) | as_timestamp | timestamp_custom('%d/%m à %H:%M') if incident.start else '' }}"
+  fin: "{{ as_datetime(incident.end) | as_timestamp | timestamp_custom('%d/%m à %H:%M') if incident.end else '' }}"
+  lieu: "{{ (incident.localities or []) | join(', ') }}"
+  rues: "{{ (incident.streets or []) | join(', ') }}"
+  url: "{{ incident.url or '' }}"
+actions:
+  - choose:
+      - conditions: "{{ incident.event_type == 'new_incident' }}"
+        sequence: !input actions_debut
+      - conditions: "{{ incident.event_type == 'resolved_incident' }}"
+        sequence: !input actions_fin
